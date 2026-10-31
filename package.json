@@ -1,0 +1,24 @@
+{
+  "name": "dsh-write-eol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh plugin: a write tool that restores the target file's existing line endings (CRLF stays CRLF, LF stays LF) and reports them in the result",
+  "main": "./index.js",
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# dsh-write-eol bundle patch: register the line-ending-preserving `write`.
+#
+# The plugin hides the stock `write` inside every agent scope rather than
+# replacing it in the tool-fs row. Two properties come from that placement:
+#
+#   - An agent scope's own registrations shadow inherited ones and are exempt
+#     from `tools.restrict()`. Preset rows mount on an ANCESTOR scope of the
+#     agent (agent-preset-registry binds the agent scope under the preset
+#     generation), so a wrapper registered here wins for every preset without
+#     patching each preset's `tool-fs` row.
+#   - The wrapper defers to the definition it shadows, so `ctx.fs`'s sandbox
+#     fence, the `fs/write-intent` guard, `fs/observed` recording, the
+#     guarded-mutation diagnostics, and the diff card all keep their stock
+#     behavior. Only the content bytes change.
+#
+# An agent that cannot see `write` — a preset with `write: false`, or a
+# subagent whose tool filter denies it — gets no wrapper, so this layer never
+# re-adds a tool a composition deliberately withheld.
+#
+# This row needs no config: the plugin reads no options, and it decides what to
+# do per agent from the tool registry rather than from the composition.
+- insert:
+    - id: write-eol
+      name: 'dsh-write-eol'
